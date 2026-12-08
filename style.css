@@ -76,7 +76,7 @@ a:hover {
     padding-right: 16px;
 }
 
-/* Sticky Top Header with Top-Left Three-Dash Button */
+/* Sticky Top Header with Top-Left Three-Dash Button & Logo */
 .site-header {
     position: sticky;
     top: 0;
@@ -97,7 +97,7 @@ a:hover {
 .header-left {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .dash-btn {
@@ -115,14 +115,31 @@ a:hover {
     background-color: #C62828;
 }
 
+.brand-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.brand-link:hover {
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    border: 2px solid #8E0000;
+    background-color: #FFFFFF;
+}
+
 .brand-name {
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 700;
     color: #8E0000;
 }
 
-.brand-name:hover {
-    text-decoration: none;
+.brand-link:hover .brand-name {
     color: #C62828;
 }
 
@@ -344,6 +361,24 @@ a:hover {
     background-color: #8E0000;
 }
 
+.inline-qty-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #FFF8E1;
+    border: 2px solid #F57C00;
+    border-radius: 8px;
+    padding: 4px 8px;
+}
+
+.inline-qty-count {
+    font-weight: 700;
+    font-size: 15px;
+    color: #8E0000;
+    min-width: 18px;
+    text-align: center;
+}
+
 /* Cart, History & Progress Boxes */
 .cart-box {
     background-color: #FFFFFF;
@@ -532,7 +567,7 @@ a:hover {
     display: none;
 }
 
-/* About & Contact */
+/* About & Location/Hours */
 .about-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -558,7 +593,6 @@ a:hover {
     flex-direction: column;
     gap: 8px;
     margin-top: 8px;
-    margin-bottom: 14px;
 }
 
 /* Footer */

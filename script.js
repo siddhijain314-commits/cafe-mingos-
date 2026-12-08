@@ -92,13 +92,74 @@ for (let i = 0; i < filterButtons.length; i++) {
     });
 }
 
-// Add item to cart
+// Helper to get quantity of a named item in cart
+function getItemQuantityByName(name) {
+    for (let i = 0; i < cart.length; i++) {
+        if (cart[i].name === name) {
+            return cart[i].quantity;
+        }
+    }
+    return 0;
+}
+
+// Add item to cart when an Add button is clicked
 for (let i = 0; i < addButtons.length; i++) {
     addButtons[i].addEventListener("click", function (e) {
         const itemName = e.currentTarget.getAttribute("data-name");
         const itemPrice = parseInt(e.currentTarget.getAttribute("data-price"), 10);
         addItemToCart(itemName, itemPrice);
     });
+}
+
+// Update menu card controls: show "Add" when qty is 0, or "- 1 +" when qty >= 1
+function syncMenuControls() {
+    for (let i = 0; i < addButtons.length; i++) {
+        const btn = addButtons[i];
+        const itemName = btn.getAttribute("data-name");
+        const itemPrice = parseInt(btn.getAttribute("data-price"), 10);
+        const qty = getItemQuantityByName(itemName);
+        const parent = btn.parentNode;
+
+        const existingBox = parent.querySelector(`.inline-qty-box[data-for="${itemName}"]`);
+        if (existingBox !== null) {
+            parent.removeChild(existingBox);
+        }
+
+        if (qty > 0) {
+            btn.classList.add("hidden-box");
+
+            const qtyBox = document.createElement("div");
+            qtyBox.className = "inline-qty-box";
+            qtyBox.setAttribute("data-for", itemName);
+
+            const minusBtn = document.createElement("button");
+            minusBtn.type = "button";
+            minusBtn.className = "qty-btn";
+            minusBtn.textContent = "-";
+            minusBtn.addEventListener("click", function () {
+                changeItemQuantityByName(itemName, -1);
+            });
+
+            const countSpan = document.createElement("span");
+            countSpan.className = "inline-qty-count";
+            countSpan.textContent = qty;
+
+            const plusBtn = document.createElement("button");
+            plusBtn.type = "button";
+            plusBtn.className = "qty-btn";
+            plusBtn.textContent = "+";
+            plusBtn.addEventListener("click", function () {
+                addItemToCart(itemName, itemPrice);
+            });
+
+            qtyBox.appendChild(minusBtn);
+            qtyBox.appendChild(countSpan);
+            qtyBox.appendChild(plusBtn);
+            parent.insertBefore(qtyBox, btn.nextSibling);
+        } else {
+            btn.classList.remove("hidden-box");
+        }
+    }
 }
 
 function addItemToCart(name, price) {
@@ -119,6 +180,20 @@ function addItemToCart(name, price) {
             price: price,
             quantity: 1
         });
+    }
+
+    renderCart();
+}
+
+function changeItemQuantityByName(name, delta) {
+    for (let i = 0; i < cart.length; i++) {
+        if (cart[i].name === name) {
+            cart[i].quantity += delta;
+            if (cart[i].quantity <= 0) {
+                cart.splice(i, 1);
+            }
+            break;
+        }
     }
 
     renderCart();
@@ -211,6 +286,7 @@ function renderCart() {
     navCartCountEl.textContent = totalCount;
     drawerCartCountEl.textContent = totalCount;
     historyCountEl.textContent = orderHistory.length;
+    syncMenuControls();
 }
 
 // Clear cart
@@ -302,11 +378,9 @@ function renderOrderProgress() {
 // Submit Pre-Order
 orderForm.addEventListener("submit", function () {
     const nameInput = document.getElementById("studentName");
-    const phoneInput = document.getElementById("studentPhone");
     const notesInput = document.getElementById("pickupNotes");
 
     const studentName = nameInput.value.trim();
-    const studentPhone = phoneInput.value.trim();
     const pickupNotes = notesInput.value.trim();
 
     if (cart.length === 0) {
@@ -327,7 +401,6 @@ orderForm.addEventListener("submit", function () {
     const newOrder = {
         id: orderCounter,
         studentName: studentName,
-        studentPhone: studentPhone,
         itemsSummary: summaryLines.join(", "),
         total: orderTotal,
         notes: pickupNotes.length > 0 ? pickupNotes : "None",
@@ -363,7 +436,6 @@ orderForm.addEventListener("submit", function () {
     renderOrderProgress();
 
     nameInput.value = "";
-    phoneInput.value = "";
     notesInput.value = "";
 
     // Jump straight to Order Progress view after placing order

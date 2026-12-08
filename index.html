@@ -10,12 +10,15 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Top Sticky Bar with Three-Dash Button on Top Left -->
+    <!-- Sticky Top Header with Top-Left Three-Dash Button and Logo -->
     <header class="site-header">
         <div class="container navbar">
             <div class="header-left">
-                <button type="button" id="dashToggleBtn" class="dash-btn" aria-label="Open navigation drawer">&#9776;</button>
-                <a href="#top" class="brand-name">Café mingo's</a>
+                <button type="button" id="dashToggleBtn" class="dash-btn">&#9776;</button>
+                <a href="#top" class="brand-link">
+                    <img src="./images/mingos-logo.png" alt="Café mingo's logo" class="brand-logo">
+                    <span class="brand-name">Café mingo's</span>
+                </a>
             </div>
             <button type="button" id="quickCartBtn" class="header-cart-btn">Cart (<span id="navCartCount">0</span>)</button>
         </div>
@@ -463,20 +466,18 @@
                     </div>
                 </div>
 
-                <!-- About & Contact below Menu -->
+                <!-- About & Location/Hours below Menu -->
                 <div class="about-grid">
                     <article class="info-card">
                         <h2 class="section-heading">About Café mingo's</h2>
                         <p class="body-copy">Café mingo's has been serving college students on campus for 5 years with quick, pocket-friendly snacks, beverages, burgers, rolls, pasta, and momos.</p>
                     </article>
                     <article class="info-card">
-                        <h2 class="section-heading">Contact &amp; Pickup Info</h2>
+                        <h2 class="section-heading">Location &amp; Opening Hours</h2>
                         <ul class="contact-list">
                             <li><strong>Campus Location:</strong> [TO REPLACE]</li>
                             <li><strong>Opening Hours:</strong> [TO REPLACE]</li>
-                            <li><strong>Phone Number:</strong> <a href="tel:[TO REPLACE]">[TO REPLACE]</a></li>
                         </ul>
-                        <a href="tel:[TO REPLACE]" class="cta-button">Call Us</a>
                     </article>
                 </div>
             </div>
@@ -504,11 +505,6 @@
                         <div class="form-group">
                             <label for="studentName">Student Name</label>
                             <input type="text" id="studentName" name="studentName" required minlength="2" maxlength="50">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="studentPhone">Phone Number</label>
-                            <input type="text" id="studentPhone" name="studentPhone" required minlength="10" maxlength="15">
                         </div>
 
                         <div class="form-group">
@@ -557,7 +553,7 @@
     <footer class="site-footer">
         <div class="container footer-content">
             <p class="footer-brand">Café mingo's</p>
-            <p class="footer-text">Serving campus students for 5 years | Phone: [TO REPLACE]</p>
+            <p class="footer-text">Serving campus students for 5 years</p>
         </div>
     </footer>
 
